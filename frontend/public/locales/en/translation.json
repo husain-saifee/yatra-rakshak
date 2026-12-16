@@ -1,0 +1,20 @@
+{
+    "header_title": "YatraRakshak · Tourist Safety Portal",
+    "nav_dashboard": "Dashboard",
+    "nav_profile": "Profile",
+    "nav_logout": "Logout",
+    "dashboard_title": "Tourist Dashboard",
+    "digital_id_card_title": "Digital Tourist ID",
+    "id_validity": "ID Validity",
+    "emergency_contacts": "Emergency Contacts",
+    "safety_score": "Safety Score",
+    "panic_button_label": "PANIC",
+    "panic_button_aria": "Activate panic alarm",
+    "getting_location": "GETTING LOCATION...",
+    "a11y_access_link": "Emergency access for disabled travellers",
+    "a11y_modal_title": "Describe Your Emergency",
+    "a11y_modal_placeholder": "Please describe your situation, location, and the help you need...",
+    "a11y_voice_button": "Start Voice Recording",
+    "submit_button": "Submit",
+    "cancel_button": "Cancel"
+}

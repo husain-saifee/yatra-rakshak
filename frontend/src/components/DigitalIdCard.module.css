@@ -1,0 +1,110 @@
+.card {
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-lg);
+    height: 100%;
+    border: 1px solid #e2e8f0;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.infoSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    color: var(--brand-blue);
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.infoMainText {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.infoSubText {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.infoLabel {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.infoValue {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.contactsSection {
+    margin-top: 0.5rem;
+}
+
+.contactList {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.safetyScoreSection {
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.scoreBarContainer {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.scoreBarBackground {
+    width: 100%;
+    background-color: #e2e8f0;
+    border-radius: 9999px;
+    height: 1rem;
+}
+
+.scoreBarFill {
+    background-color: var(--brand-green);
+    height: 1rem;
+    border-radius: 9999px;
+}
+
+.scoreText {
+    font-weight: 700;
+    color: var(--brand-green);
+    margin-left: 1rem;
+    font-size: 1.25rem;
+}
+
+.scoreGreen { background-color: var(--brand-green); color: var(--brand-green); }
+.scoreYellow { background-color: #f59e0b; color: #f59e0b; } /* Tailwind yellow-500 */
+.scoreRed { background-color: var(--brand-panic); color: var(--brand-panic); }

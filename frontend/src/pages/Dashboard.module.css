@@ -1,0 +1,52 @@
+.dashboardContainer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Default to 1 column on mobile */
+    gap: 2rem;
+}
+
+/* For screens 1024px and wider */
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.leftColumn {
+    grid-column: span 1;
+}
+
+.rightColumn {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .rightColumn {
+        grid-column: span 2;
+    }
+}
+
+.mapContainer {
+    height: 500px;
+    /* Map needs a defined height */
+    width: 100%;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid #e2e8f0;
+}

@@ -1,0 +1,20 @@
+{
+    "header_title": "যাত্রারক্ষক · পর্যটক সুরক্ষা পোর্টাল",
+    "nav_dashboard": "ড্যাশবোর্ড",
+    "nav_profile": "প্রোফাইল",
+    "nav_logout": "লগ আউট",
+    "dashboard_title": "পর্যটক ড্যাশবোর্ড",
+    "digital_id_card_title": "ডিজিটাল ট্যুরিস্ট আইডি",
+    "id_validity": "আইডি বৈধতা",
+    "emergency_contacts": "জরুরী যোগাযোগ",
+    "safety_score": "সুরক্ষা স্কোর",
+    "panic_button_label": "আতঙ্ক",
+    "panic_button_aria": "প্যানিক অ্যালার্ম সক্রিয় করুন",
+    "getting_location": "অবস্থান আনা হচ্ছে...",
+    "a11y_access_link": "প্রতিবন্ধী ভ্রমণকারীদের জন্য জরুরি অ্যাক্সেস",
+    "a11y_modal_title": "আপনার জরুরি অবস্থার বর্ণনা দিন",
+    "a11y_modal_placeholder": "অনুগ্রহ করে আপনার পরিস্থিতি, অবস্থান এবং আপনার কী সাহায্য প্রয়োজন তা বর্ণনা করুন...",
+    "a11y_voice_button": "ভয়েস রেকর্ডিং শুরু করুন",
+    "submit_button": "জমা দিন",
+    "cancel_button": "বাতিল করুন"
+}

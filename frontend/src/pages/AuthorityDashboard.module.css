@@ -1,0 +1,52 @@
+.dashboardContainer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Mobile first: single column */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+
+    /* On larger screens, use 70/30 split */
+    .mainGrid {
+        grid-template-columns: 7fr 3fr;
+        /* 70% and 30% ratio */
+    }
+}
+
+.mapSection {
+    height: 700px;
+    box-shadow: var(--shadow-lg);
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+}
+
+.sidebarSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bottomSection {
+    margin-top: 1.5rem;
+} 

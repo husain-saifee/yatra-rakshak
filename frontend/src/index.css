@@ -1,0 +1,44 @@
+/* src/index.css */
+:root {
+  /* existing variables (kept for backward compatibility) */
+  --brand-saffron: #F97316;
+  --brand-blue: #3B82F6;
+  --brand-green: #22C55E;
+  --brand-light: #F1F5F9; /* legacy alias kept */
+  --brand-panic: #EF4444;
+  --brand-panic-hover: #DC2626;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --white: #FFFFFF;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* added variables from provided design (aliases added to avoid breaking existing code)
+     --brand-light-gray is the preferred name for the light background color; we keep
+     --brand-light pointing to the same value so older code continues to work. */
+  --brand-light-gray: #F1F5F9;
+  --brand-light: var(--brand-light-gray);
+  --brand-dark-blue: #1E40AF;
+  --border-color: #CBD5E1;
+  /* shadow variables already present as --shadow-md/--shadow-lg */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  /* keep existing background variable but prefer brand-light-gray where available */
+  background-color: var(--brand-light, var(--brand-light-gray));
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  box-sizing: border-box;
+}

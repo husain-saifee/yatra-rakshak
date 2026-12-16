@@ -1,0 +1,89 @@
+.card {
+    background-color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e2e8f0;
+}
+
+.title {
+    margin: 0 0 1rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.searchBox {
+    display: flex;
+}
+
+.searchBox input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem 0 0 0.5rem;
+    outline: none;
+}
+
+.searchBox button {
+    padding: 0.75rem 1rem;
+    border: none;
+    background-color: var(--brand-blue);
+    color: white;
+    border-radius: 0 0.5rem 0.5rem 0;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchBox button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.resultsContainer {
+    margin-top: 1rem;
+}
+
+.resultsContainer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resultItem {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: #f9fafb;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--brand-blue);
+}
+
+.resultItem strong {
+    color: var(--text-primary);
+}
+
+.resultItem small {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

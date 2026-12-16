@@ -1,0 +1,52 @@
+.card {
+    display: flex;
+    align-items: center;
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e2e8f0;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    height: 4rem;
+    width: 4rem;
+    font-size: 2rem;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.textWrapper {
+    margin-left: 1rem;
+}
+
+.title {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.value {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Color Variants */
+.blue {
+    background-color: var(--brand-blue);
+}
+
+.orange {
+    background-color: var(--brand-saffron);
+}
+
+.red {
+    background-color: var(--brand-panic);
+}

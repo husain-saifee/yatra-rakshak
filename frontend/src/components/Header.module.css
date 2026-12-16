@@ -1,0 +1,86 @@
+.header {
+    background-color: var(--white);
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+}
+
+.logoIcon {
+    height: 2rem;
+    width: 2rem;
+    color: var(--brand-blue);
+}
+
+.logoText {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-left: 0.75rem;
+    text-decoration: none;
+}
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLinks a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.navLinks a:hover {
+    color: var(--brand-blue);
+}
+
+.navLink {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.navLink:hover {
+    color: var(--brand-blue);
+}
+
+.navButton {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-size: inherit;
+    padding: 0;
+}
+
+.navButton:hover {
+    color: var(--brand-blue);
+}
+
+.userInfo {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.languageSelector select {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid #e5e7eb;
+}
