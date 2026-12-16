@@ -3,59 +3,70 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.5rem;
+  background-color: var(--brand-light-gray);
 }
 
 .loginCard {
   width: 100%;
-  max-width: 450px;
+  max-width: 460px;
   background-color: var(--white);
-  padding: 2.5rem;
-  border-radius: 8px;
+  padding: 2.25rem;
+  border-radius: 12px;
   box-shadow: var(--shadow-lg);
-  border-top: 5px solid var(--brand-blue);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--brand-blue);
 }
 
 .header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
-.emblem {
-  height: 60px;
-  margin-bottom: 1rem;
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #eff6ff;
+  color: var(--brand-blue);
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
 }
 
 .subtitle {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  margin: 0.25rem 0 0 0;
+  margin: 0.35rem 0 0 0;
+  line-height: 1.4;
 }
 
 .tabsContainer {
   display: flex;
   border-bottom: 1px solid var(--border-color);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .tab {
   width: 50%;
-  padding: 0.75rem 0;
+  padding: 0.7rem 0;
   background: none;
   border: none;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   color: var(--text-secondary);
-  border-bottom: 3px solid transparent;
-  transition: all 0.2s ease-in-out;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .tab:hover {
@@ -70,45 +81,108 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .inputField {
   width: 100%;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .inputField:focus {
   outline: none;
   border-color: var(--brand-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
 .submitButton {
   width: 100%;
   padding: 0.75rem;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--white);
   background-color: var(--brand-blue);
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  margin-top: 0.25rem;
+  transition: background-color 0.15s ease;
 }
 
-.submitButton:hover {
+.submitButton:hover:not(:disabled) {
   background-color: var(--brand-dark-blue);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.demoSection {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.demoHeading {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.demoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.demoButton,
+.demoButtonSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.demoButton:hover:not(:disabled),
+.demoButtonSecondary:hover:not(:disabled) {
+  background-color: #eff6ff;
+  border-color: var(--brand-blue);
 }
 
 .registerLink {
   text-align: center;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   font-size: 0.875rem;
+  color: var(--text-secondary);
 }
 
 .registerLink a {
@@ -119,13 +193,4 @@
 
 .registerLink a:hover {
   text-decoration: underline;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 2rem;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--border-color);
-  padding-top: 1rem;
 }

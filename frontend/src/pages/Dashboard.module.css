@@ -1,52 +1,164 @@
 .dashboardContainer {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.checkInButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkInButton:hover:not(:disabled) {
+  background-color: #eff6ff;
+  border-color: var(--brand-blue);
+}
+
+.checkInButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    /* Default to 1 column on mobile */
-    gap: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
 }
 
-/* For screens 1024px and wider */
 @media (min-width: 1024px) {
-    .grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .leftColumn {
-    grid-column: span 1;
+  grid-column: span 1;
 }
 
 .rightColumn {
-    grid-column: span 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 @media (min-width: 1024px) {
-    .rightColumn {
-        grid-column: span 2;
-    }
+  .rightColumn {
+    grid-column: span 2;
+  }
+}
+
+.emergencySection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.a11yLink {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand-dark-blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .mapContainer {
-    height: 500px;
-    /* Map needs a defined height */
-    width: 100%;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid #e2e8f0;
+  height: 460px;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e2e8f0;
+}
+
+.alertOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 1rem;
+}
+
+.alertDialog {
+  background-color: #fef2f2;
+  border-left: 5px solid var(--brand-panic);
+  color: #991b1b;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.alertHeading {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.35rem;
+}
+
+.alertMessage {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.alertCloseButton {
+  background-color: var(--brand-panic);
+  color: var(--white);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.errorBox {
+  background-color: var(--white);
+  border: 1px solid #fecaca;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.retryButton {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: var(--brand-blue);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
 }

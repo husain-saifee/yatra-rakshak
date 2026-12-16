@@ -1,72 +1,107 @@
-import React from 'react';
-import { FaUserCircle, FaPassport, FaClock, FaPhoneAlt } from 'react-icons/fa';
-import styles from './DigitalIdCard.module.css';
-import { useTranslation } from 'react-i18next';
+import React from "react";
+import {
+  FaUserCircle,
+  FaPassport,
+  FaClock,
+  FaPhoneAlt,
+  FaCheckCircle,
+} from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+import { formatShortDate, getScoreTone } from "../utils/formatters";
+import styles from "./DigitalIdCard.module.css";
 
 const DigitalIdCard = ({ touristData }) => {
-  const { name, kyc, validity, emergencyContacts, safetyScore } = touristData;
   const { t } = useTranslation();
+  const {
+    name = "Tourist",
+    kyc_type = "ID",
+    kyc_masked = "Verified",
+    valid_from,
+    valid_until,
+    emergency_contacts = [],
+    safety_score = 100,
+    chain_valid = true,
+  } = touristData;
 
-  const getScoreColor = (score) => {
-    if (score > 75) return styles.scoreGreen;
-    if (score > 50) return styles.scoreYellow;
-    return styles.scoreRed;
-  };
+  const tone = getScoreTone(safety_score);
+  const fillClass =
+    tone === "safe"
+      ? styles.scoreFillGreen
+      : tone === "caution"
+      ? styles.scoreFillYellow
+      : styles.scoreFillRed;
+  const textClass =
+    tone === "safe"
+      ? styles.scoreTextGreen
+      : tone === "caution"
+      ? styles.scoreTextYellow
+      : styles.scoreTextRed;
 
   return (
     <div className={styles.card}>
-      <h2 className={styles.title}>Digital Tourist ID</h2>
-      
+      <div className={styles.cardHeader}>
+        <h2 className={styles.title}>{t("digital_id_card_title")}</h2>
+        <span className={styles.verifiedBadge}>
+          <FaCheckCircle aria-hidden="true" />
+          {chain_valid ? "Ledger Verified" : "Pending Verification"}
+        </span>
+      </div>
+
       <div className={styles.infoSection}>
         <div className={styles.infoItem}>
-          <FaUserCircle className={styles.icon} />
+          <FaUserCircle className={styles.icon} aria-hidden="true" />
           <div>
             <p className={styles.infoMainText}>{name}</p>
-            <p className={styles.infoSubText}>Tourist</p>
+            <p className={styles.infoSubText}>Registered Traveller</p>
           </div>
         </div>
+
         <div className={styles.infoItem}>
-          <FaPassport className={styles.icon} />
+          <FaPassport className={styles.icon} aria-hidden="true" />
           <div>
-            <p className={styles.infoLabel}>{kyc.type} No.</p>
-            <p className={styles.infoValue}>{kyc.number}</p>
+            <p className={styles.infoLabel}>{kyc_type} Verification</p>
+            <p className={styles.infoValue}>{kyc_masked}</p>
           </div>
         </div>
+
         <div className={styles.infoItem}>
-          <FaClock className={styles.icon} />
+          <FaClock className={styles.icon} aria-hidden="true" />
           <div>
-            <p className={styles.infoLabel}>ID Validity</p>
-            <p className={styles.infoValue}>{validity.from} - {validity.to}</p>
+            <p className={styles.infoLabel}>{t("id_validity")}</p>
+            <p className={styles.infoValue}>
+              {formatShortDate(valid_from)} — {formatShortDate(valid_until)}
+            </p>
           </div>
         </div>
-        
+
         <div className={styles.contactsSection}>
           <h3 className={styles.infoLabel}>
-            <FaPhoneAlt className={styles.icon} />
-            Emergency Contacts
+            <FaPhoneAlt className={styles.icon} aria-hidden="true" />
+            {t("emergency_contacts")}
           </h3>
           <ul className={styles.contactList}>
-            {emergencyContacts.map((contact, index) => (
+            {emergency_contacts.map((contact, index) => (
               <li key={index}>
-                <strong>{contact.name}:</strong> {contact.phone}
+                <strong>{contact.name}</strong>
+                {contact.relation ? ` (${contact.relation})` : ""}: {contact.phone}
               </li>
             ))}
           </ul>
         </div>
 
         <div className={styles.safetyScoreSection}>
-           <h3 className={styles.infoLabel}>{t('safety_score')}</h3>
-           <div className={styles.scoreBarContainer}>
-             <div className={styles.scoreBarBackground}>
-                <div 
-                  className={`${styles.scoreBarFill} ${getScoreColor(touristData.safetyScore)}` }
-                  style={{ width: `${touristData.safetyScore}%`  }}
-                ></div>
-             </div>
-             <span className={`${styles.scoreText} ${getScoreColor(touristData.safetyScore)}` }>
-                {touristData.safetyScore}/100
-             </span>
-           </div>
+          <h3 className={styles.infoLabel}>{t("safety_score")}</h3>
+          <div className={styles.scoreBarContainer}>
+            <div className={styles.scoreBarBackground}>
+              <div
+                className={`${styles.scoreBarFill} ${fillClass}`}
+                style={{ width: `${Math.max(0, Math.min(100, safety_score))}%` }}
+              />
+            </div>
+            <span className={`${styles.scoreText} ${textClass}`}>
+              {safety_score}/100
+            </span>
+          </div>
         </div>
       </div>
     </div>

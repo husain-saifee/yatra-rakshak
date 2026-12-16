@@ -1,110 +1,154 @@
 .card {
-    background-color: var(--white);
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    box-shadow: var(--shadow-lg);
-    height: 100%;
-    border: 1px solid #e2e8f0;
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e2e8f0;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin: 0 0 1rem 0;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #e2e8f0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  color: #047857;
 }
 
 .infoSection {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .infoItem {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .icon {
-    color: var(--brand-blue);
-    margin-right: 1rem;
-    font-size: 1.5rem;
-    flex-shrink: 0;
+  color: var(--brand-blue);
+  margin-right: 0.85rem;
+  font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
 .infoMainText {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
 }
 
 .infoSubText {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+  font-size: 0.825rem;
+  margin: 0.1rem 0 0 0;
+  color: var(--text-secondary);
 }
 
 .infoLabel {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  margin: 0;
 }
 
 .infoValue {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0.15rem 0 0 0;
+  color: var(--text-secondary);
 }
 
 .contactsSection {
-    margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .contactList {
-    list-style: none;
-    padding-left: 0;
-    margin-top: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .safetyScoreSection {
-    padding-top: 1rem;
-    margin-top: 0.5rem;
-    border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid #e2e8f0;
 }
 
 .scoreBarContainer {
-    display: flex;
-    align-items: center;
-    margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.6rem;
 }
 
 .scoreBarBackground {
-    width: 100%;
-    background-color: #e2e8f0;
-    border-radius: 9999px;
-    height: 1rem;
+  flex: 1;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+  height: 0.75rem;
+  overflow: hidden;
 }
 
 .scoreBarFill {
-    background-color: var(--brand-green);
-    height: 1rem;
-    border-radius: 9999px;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.scoreFillGreen {
+  background-color: var(--brand-green);
+}
+
+.scoreFillYellow {
+  background-color: #d97706;
+}
+
+.scoreFillRed {
+  background-color: var(--brand-panic);
 }
 
 .scoreText {
-    font-weight: 700;
-    color: var(--brand-green);
-    margin-left: 1rem;
-    font-size: 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
 }
 
-.scoreGreen { background-color: var(--brand-green); color: var(--brand-green); }
-.scoreYellow { background-color: #f59e0b; color: #f59e0b; } /* Tailwind yellow-500 */
-.scoreRed { background-color: var(--brand-panic); color: var(--brand-panic); }
+.scoreTextGreen {
+  color: #047857;
+}
+
+.scoreTextYellow {
+  color: #b45309;
+}
+
+.scoreTextRed {
+  color: #b91c1c;
+}

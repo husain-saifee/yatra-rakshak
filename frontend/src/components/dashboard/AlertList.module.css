@@ -70,11 +70,46 @@
     background-color: var(--brand-panic);
     color: white;
     border: none;
-    padding: 0.5rem 0.75rem;
+    padding: 0.35rem 0.6rem;
     border-radius: 0.25rem;
     cursor: pointer;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
+}
+
+.alertDesc {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+}
+
+.alertActions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-left: 0.5rem;
+}
+
+.resolveButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background-color: var(--white);
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.emptyState {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 2rem 0.5rem;
 }
 
 /* Modal Styles */

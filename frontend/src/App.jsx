@@ -9,15 +9,17 @@ import {
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Header from "./components/Header";
+import Spinner from "./components/common/Spinner";
 import { AlertProvider } from "./context/AlertContext";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import RoleSelectorPage from "./pages/LoginPage";
+import LoginPage from "./pages/LoginPage";
 import RegistrationPage from "./pages/RegistrationPage";
 import Dashboard from "./pages/Dashboard";
 import AuthorityDashboard from "./pages/AuthorityDashboard";
 import ProfilePage from "./pages/ProfilePage";
-import "./index.css"; // Ensure global styles are imported
+import "./index.css";
 
 function App() {
   return (
@@ -27,7 +29,7 @@ function App() {
           <AppContent />
           <ToastContainer
             position="bottom-right"
-            autoClose={5000}
+            autoClose={4500}
             hideProgressBar={false}
           />
         </AuthProvider>
@@ -38,23 +40,19 @@ function App() {
 
 function AppContent() {
   const { pathname } = useLocation();
-  const { isAuthenticated, isAuthority, isTourist, loading } = useAuth();
-  const hideHeaderOn = ["/", "/register", "/login"];
+  const { loading } = useAuth();
+  const hideHeaderOn = ["/register", "/login"];
 
   if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-500"></div>
-      </div>
-    );
+    return <Spinner />;
   }
 
   return (
     <>
-      {!hideHeaderOn.includes(pathname) && <Header />}
-      <main>
+      {!hideHeaderOn.includes(pathname) && pathname !== "/" && <Header />}
+      <main id="main-content">
         <Routes>
-          <Route path="/login" element={<RoleSelectorPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegistrationPage />} />
           <Route path="/" element={<RootRoute />} />
           <Route
@@ -81,6 +79,7 @@ function AppContent() {
               </ProtectedRoute>
             }
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </>
@@ -89,21 +88,16 @@ function AppContent() {
 
 function RootRoute() {
   const { isAuthenticated, isAuthority, isTourist } = useAuth();
-  
+
   if (!isAuthenticated()) {
     return <Navigate to="/login" replace />;
   }
-  
-  // If authenticated, show appropriate dashboard based on role
   if (isAuthority()) {
-    return <AuthorityDashboard />;
+    return <Navigate to="/authority-dashboard" replace />;
   }
-  
   if (isTourist()) {
-    return <Dashboard />;
+    return <Navigate to="/tourist-dashboard" replace />;
   }
-  
-  // Fallback - should not reach here
   return <Navigate to="/login" replace />;
 }
 

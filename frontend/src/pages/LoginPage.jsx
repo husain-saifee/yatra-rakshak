@@ -1,79 +1,175 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { FaShieldAlt, FaUserCheck, FaUserShield } from "react-icons/fa";
+import { useAuth } from "../context/useAuth";
 import styles from "./LoginPage.module.css";
 
-const RoleSelectorPage = () => {
+const LoginPage = () => {
   const navigate = useNavigate();
-  const { setUserRole } = useAuth();
+  const { signInTourist, signInAuthority, signInDemo } = useAuth();
+  const [activeTab, setActiveTab] = useState("tourist");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleRoleSelection = (role) => {
-    // Set the user role in context
-    setUserRole(role);
-    
-    // Navigate to appropriate dashboard
-    if (role === "tourist") {
-      navigate("/tourist-dashboard");
-    } else if (role === "authority") {
-      navigate("/authority-dashboard");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      if (activeTab === "tourist") {
+        await signInTourist(identifier.trim(), password);
+        toast.success("Signed in to Tourist Portal.");
+        navigate("/tourist-dashboard");
+      } else {
+        await signInAuthority(identifier.trim(), password);
+        toast.success("Signed in to Authority Control.");
+        navigate("/authority-dashboard");
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.detail || "Invalid credentials. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDemoLogin = async (role) => {
+    setIsSubmitting(true);
+    try {
+      await signInDemo(role);
+      toast.success(
+        role === "tourist"
+          ? "Entered Demo Mode as Priya Sharma"
+          : "Entered Demo Mode as Authority Officer"
+      );
+      navigate(role === "tourist" ? "/tourist-dashboard" : "/authority-dashboard");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.detail || "Could not start demo session."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col justify-center items-center">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-xl p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-1">
-            YatraRakshak
-          </h1>
-          <p className="text-sm font-medium text-blue-700 mb-3">
+    <div className={styles.pageContainer}>
+      <div className={styles.loginCard}>
+        <div className={styles.header}>
+          <div className={styles.brandMark}>
+            <FaShieldAlt aria-hidden="true" />
+          </div>
+          <h1 className={styles.title}>YatraRakshak</h1>
+          <p className={styles.subtitle}>
             Smart Tourist Safety Monitoring &amp; Incident Response System
           </p>
-          <p className="text-gray-600">
-            Select your role to continue
-          </p>
         </div>
 
-        <div className="space-y-4">
+        <div className={styles.tabsContainer} role="tablist" aria-label="Account role">
           <button
-            onClick={() => handleRoleSelection("tourist")}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-6 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg"
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "tourist"}
+            className={`${styles.tab} ${activeTab === "tourist" ? styles.activeTab : ""}`}
+            onClick={() => {
+              setActiveTab("tourist");
+              setIdentifier("");
+              setPassword("");
+            }}
           >
-            <div className="flex items-center justify-center space-x-3">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              <span className="text-lg">Tourist Portal</span>
-            </div>
-            <p className="text-sm text-blue-100 mt-1">
-              Access your digital ID and safety features
-            </p>
+            Tourist Sign In
           </button>
-
           <button
-            onClick={() => handleRoleSelection("authority")}
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg"
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "authority"}
+            className={`${styles.tab} ${activeTab === "authority" ? styles.activeTab : ""}`}
+            onClick={() => {
+              setActiveTab("authority");
+              setIdentifier("");
+              setPassword("");
+            }}
           >
-            <div className="flex items-center justify-center space-x-3">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-              <span className="text-lg">Authority Dashboard</span>
-            </div>
-            <p className="text-sm text-green-100 mt-1">
-              Monitor tourist safety and manage incidents
-            </p>
+            Authority Sign In
           </button>
         </div>
 
-        <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500">
-            Demo Mode - No authentication required
-          </p>
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <div className={styles.fieldGroup}>
+            <label htmlFor="login-identifier" className={styles.label}>
+              {activeTab === "tourist" ? "Email address" : "Officer username"}
+            </label>
+            <input
+              id="login-identifier"
+              type={activeTab === "tourist" ? "email" : "text"}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder={
+                activeTab === "tourist"
+                  ? "priya.sharma@example.com"
+                  : "police"
+              }
+              required
+              className={styles.inputField}
+            />
+          </div>
+
+          <div className={styles.fieldGroup}>
+            <label htmlFor="login-password" className={styles.label}>
+              Password
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              required
+              className={styles.inputField}
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className={styles.submitButton}
+          >
+            {isSubmitting ? "Signing in..." : "Sign In"}
+          </button>
+        </form>
+
+        <div className={styles.demoSection}>
+          <p className={styles.demoHeading}>Quick Demo Access</p>
+          <div className={styles.demoGrid}>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("tourist")}
+              className={styles.demoButton}
+            >
+              <FaUserCheck aria-hidden="true" />
+              <span>Tourist Demo (Priya)</span>
+            </button>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("authority")}
+              className={styles.demoButtonSecondary}
+            >
+              <FaUserShield aria-hidden="true" />
+              <span>Authority Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.registerLink}>
+          New traveller? <Link to="/register">Create a Digital Tourist ID</Link>
         </div>
       </div>
     </div>
   );
 };
 
-export default RoleSelectorPage;
+export default LoginPage;

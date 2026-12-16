@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { registerTourist } from "../services/api";
+import { validateDateRange } from "../utils/formatters";
 import styles from "./RegistrationPage.module.css";
 
 const RegistrationPage = () => {
@@ -17,6 +18,7 @@ const RegistrationPage = () => {
     visit_end_date: "",
     emergency_contacts: [{ name: "", relation: "", phone: "" }],
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleInputChange = (e) => {
@@ -26,9 +28,12 @@ const RegistrationPage = () => {
 
   const handleContactChange = (index, e) => {
     const { name, value } = e.target;
-    const contacts = [...formData.emergency_contacts];
-    contacts[index][name] = value;
-    setFormData((prev) => ({ ...prev, emergency_contacts: contacts }));
+    setFormData((prev) => {
+      const contacts = prev.emergency_contacts.map((c, idx) =>
+        idx === index ? { ...c, [name]: value } : c
+      );
+      return { ...prev, emergency_contacts: contacts };
+    });
   };
 
   const addContact = () => {
@@ -44,28 +49,38 @@ const RegistrationPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      toast.error("Passwords do not match!");
+      toast.error("Passwords do not match.");
       return;
     }
+    if (!validateDateRange(formData.visit_start_date, formData.visit_end_date)) {
+      toast.error("Visit end date must be on or after the start date.");
+      return;
+    }
+
+    setIsSubmitting(true);
     try {
-      await registerTourist(formData);
-      toast.success("Registration successful! Please login.");
-      navigate("/");
+      const { confirmPassword: _confirmPassword, ...payload } = formData;
+      await registerTourist(payload);
+      toast.success("Digital Tourist ID issued! Please sign in.");
+      navigate("/login");
     } catch (err) {
       toast.error(err.response?.data?.detail || "Registration failed.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div
-      className={`${styles.pageContainer} min-h-screen bg-slate-100 flex justify-center items-center py-12`}
-    >
-      <div className={`${styles.registrationCard} w-full max-w-3xl bg-white`}>
-        <h2 className="text-2xl font-bold text-center mb-6">
-          Create Tourist Account
-        </h2>
+    <div className={styles.pageContainer}>
+      <div className={styles.registrationCard}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>Create Digital Tourist ID</h1>
+          <p className={styles.subtitle}>
+            Register your travel itinerary and emergency contacts with YatraRakshak
+          </p>
+        </div>
+
         <form onSubmit={handleSubmit} className={styles.form}>
-          {/* Personal Details */}
           <fieldset className={styles.fieldset}>
             <legend className={styles.legend}>Personal Details</legend>
             <div className={styles.grid}>
@@ -73,6 +88,7 @@ const RegistrationPage = () => {
                 name="name"
                 placeholder="Full Name"
                 required
+                value={formData.name}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
@@ -81,6 +97,7 @@ const RegistrationPage = () => {
                 type="email"
                 placeholder="Email Address"
                 required
+                value={formData.email}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
@@ -89,6 +106,8 @@ const RegistrationPage = () => {
                 type="password"
                 placeholder="Password"
                 required
+                minLength={6}
+                value={formData.password}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
@@ -97,15 +116,16 @@ const RegistrationPage = () => {
                 type="password"
                 placeholder="Confirm Password"
                 required
+                minLength={6}
+                value={formData.confirmPassword}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
             </div>
           </fieldset>
 
-          {/* Identity & Trip Details */}
           <fieldset className={styles.fieldset}>
-            <legend className={styles.legend}>Identity & Trip Details</legend>
+            <legend className={styles.legend}>Identity &amp; Trip Details</legend>
             <div className={styles.grid}>
               <select
                 name="kyc_type"
@@ -118,8 +138,9 @@ const RegistrationPage = () => {
               </select>
               <input
                 name="kyc_number"
-                placeholder="ID Number"
+                placeholder="ID Number (hashed before storage)"
                 required
+                value={formData.kyc_number}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
@@ -127,6 +148,7 @@ const RegistrationPage = () => {
                 name="visit_start_date"
                 type="date"
                 required
+                value={formData.visit_start_date}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
@@ -134,20 +156,22 @@ const RegistrationPage = () => {
                 name="visit_end_date"
                 type="date"
                 required
+                value={formData.visit_end_date}
                 onChange={handleInputChange}
                 className={styles.inputField}
               />
               <textarea
                 name="trip_itinerary"
-                placeholder="Brief Trip Itinerary"
+                placeholder="Brief Trip Itinerary (e.g. Guwahati -> Shillong -> Cherrapunji)"
                 required
+                rows={3}
+                value={formData.trip_itinerary}
                 onChange={handleInputChange}
                 className={`${styles.inputField} ${styles.fullWidth}`}
               />
             </div>
           </fieldset>
 
-          {/* Emergency Contacts */}
           <fieldset className={styles.fieldset}>
             <legend className={styles.legend}>Emergency Contacts</legend>
             {formData.emergency_contacts.map((contact, index) => (
@@ -187,9 +211,17 @@ const RegistrationPage = () => {
             </button>
           </fieldset>
 
-          <button type="submit" className={styles.submitButton}>
-            Create Account
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className={styles.submitButton}
+          >
+            {isSubmitting ? "Issuing Digital ID..." : "Create Account"}
           </button>
+
+          <p className={styles.backLink}>
+            Already registered? <Link to="/login">Sign in</Link>
+          </p>
         </form>
       </div>
     </div>

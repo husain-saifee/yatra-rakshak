@@ -1,32 +1,15 @@
-import React from 'react';
-import { MapContainer, TileLayer, Marker, Popup, Polygon } from 'react-leaflet';
-import MarkerClusterGroup from 'react-leaflet-markercluster';
+import React from "react";
+import { MapContainer, TileLayer, Marker, Popup, Polygon } from "react-leaflet";
+import MarkerClusterGroup from "react-leaflet-markercluster";
 
-// Mock data centered around Northeast India (Assam, Meghalaya)
-const center = [26.1445, 91.7362]; // Guwahati, Assam
-const mockTouristLocations = Array.from({ length: 30 }, (_, i) => [
-  center[0] + (Math.random() - 0.5) * 2,
-  center[1] + (Math.random() - 0.5) * 2,
-]);
+const DEFAULT_CENTER = [26.1445, 92.4]; // Central Assam / Meghalaya view
 
-// Mock High-Risk Zones
-const highRiskZones = [
-  { 
-    positions: [[25.57, 91.89], [25.6, 91.92], [25.57, 91.95], [25.54, 91.92]],
-    name: "Restricted Forest Area"
-  },
-  { 
-    positions: [[26.5, 92.2], [26.52, 92.25], [26.48, 92.28]],
-    name: "Wildlife Sanctuary Border"
-  }
-];
-
-const TouristMap = ({ touristLocations = [] }) => {
+const TouristMap = ({ touristLocations = [], highRiskZones = [] }) => {
   return (
-    <MapContainer 
-      center={center} 
-      zoom={9} 
-      style={{ height: '100%', width: '100%', borderRadius: '0.75rem' }}
+    <MapContainer
+      center={DEFAULT_CENTER}
+      zoom={7}
+      style={{ height: "100%", width: "100%", borderRadius: "0.75rem" }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -34,23 +17,39 @@ const TouristMap = ({ touristLocations = [] }) => {
       />
 
       <MarkerClusterGroup>
-        {touristLocations.map((loc, idx) => (
-          <Marker key={idx} position={[loc.lat, loc.lng]}>
-            <Popup>A tourist is here.</Popup>
-          </Marker>
-        ))}
+        {touristLocations.map((loc, idx) => {
+          const lat = loc.lat ?? loc.latitude;
+          const lng = loc.lng ?? loc.longitude;
+          if (typeof lat !== "number" || typeof lng !== "number") return null;
+          return (
+            <Marker key={loc.tourist_id || idx} position={[lat, lng]}>
+              <Popup>
+                <strong>{loc.tourist_name || "Tourist"}</strong>
+                <br />
+                Safety Score: {loc.safety_score ?? "N/A"}/100
+                <br />
+                Status: {loc.status || "active"}
+              </Popup>
+            </Marker>
+          );
+        })}
       </MarkerClusterGroup>
 
-      {highRiskZones.map((zone, idx) => (
-         <Polygon 
-           key={idx}
-           pathOptions={{ color: 'red', fillColor: 'red', fillOpacity: 0.2 }}
-           positions={zone.positions}
-         >
-            <Popup>{zone.name}</Popup>
-         </Polygon>
-      ))}
-
+      {highRiskZones.map((zone, idx) =>
+        Array.isArray(zone.polygon) ? (
+          <Polygon
+            key={zone.name || idx}
+            pathOptions={{ color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.2 }}
+            positions={zone.polygon}
+          >
+            <Popup>
+              <strong>{zone.name}</strong>
+              <br />
+              Risk Level: {zone.risk_level}/10 &bull; Active Alerts: {zone.recent_incidents}
+            </Popup>
+          </Polygon>
+        ) : null
+      )}
     </MapContainer>
   );
 };

@@ -1,28 +1,36 @@
-import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import styles from './HighRiskZoneChart.module.css';
+import React from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import styles from "./HighRiskZoneChart.module.css";
 
-const data = [
-  { name: 'Zone A', tourists: 45, alerts: 5 },
-  { name: 'Zone B', tourists: 89, alerts: 12 },
-  { name: 'Zone C', tourists: 32, alerts: 2 },
-  { name: 'Zone D', tourists: 67, alerts: 8 },
-];
+const HighRiskZoneChart = ({ zones = [] }) => {
+  const chartData = zones.map((zone) => ({
+    name: zone.name,
+    tourists: zone.tourists_in_zone ?? 0,
+    alerts: zone.recent_incidents ?? 0,
+  }));
 
-const HighRiskZoneChart = () => {
   return (
     <div className={styles.card}>
-      <h3 className={styles.title}>Tourist Distribution in High-Risk Zones</h3>
+      <h3 className={styles.title}>Monitored High-Risk Zone Activity</h3>
       <div className={styles.chartContainer}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data}>
+          <BarChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="name" />
-            <YAxis />
+            <YAxis allowDecimals={false} />
             <Tooltip />
             <Legend />
-            <Bar dataKey="tourists" fill="#3B82F6" />
-            <Bar dataKey="alerts" fill="#F97316" />
+            <Bar dataKey="tourists" name="Tourists in Zone" fill="#3B82F6" />
+            <Bar dataKey="alerts" name="Active Alerts" fill="#F97316" />
           </BarChart>
         </ResponsiveContainer>
       </div>

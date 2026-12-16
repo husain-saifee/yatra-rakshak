@@ -134,3 +134,20 @@
 .submitButton:hover {
   background-color: var(--brand-dark-blue);
 }
+
+.backLink {
+  text-align: center;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.backLink a {
+  color: var(--brand-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink a:hover {
+  text-decoration: underline;
+}
