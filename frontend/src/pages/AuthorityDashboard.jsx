@@ -13,14 +13,19 @@ import {
   getHighRiskZones,
   WS_BASE_URL,
 } from "../services/api";
-import { formatDateTime, formatLocationCoords, normalizeAlertType } from "../utils/formatters";
+import {
+  formatDateTime,
+  formatLocationCoords,
+  normalizeAlertType,
+} from "../utils/formatters";
 import styles from "./AuthorityDashboard.module.css";
 
 const AuthorityDashboard = () => {
   const [stats, setStats] = useState(null);
   const [liveLocations, setLiveLocations] = useState({});
   const [zones, setZones] = useState([]);
-  const { setAlerts, addAlert } = useAlerts();
+  const [sidebarTab, setSidebarTab] = useState("alerts");
+  const { alerts, setAlerts, addAlert } = useAlerts();
 
   const refreshDashboard = useCallback(async () => {
     try {
@@ -79,7 +84,8 @@ const AuthorityDashboard = () => {
               tourist_name: data.touristName || `Tourist #${data.touristId}`,
               lat: data.location.lat,
               lng: data.location.lng,
-              safety_score: data.safetyScore ?? prev[data.touristId]?.safety_score ?? 100,
+              safety_score:
+                data.safetyScore ?? prev[data.touristId]?.safety_score ?? 100,
               status: prev[data.touristId]?.status || "safe",
             },
           }));
@@ -92,7 +98,8 @@ const AuthorityDashboard = () => {
             name: data.touristName || "Unknown Tourist",
             details: data.details || "",
             time: formatDateTime(data.timestamp),
-            level: data.level || (data.type === "PANIC_SIGNAL" ? "critical" : "high"),
+            level:
+              data.level || (data.type === "PANIC_SIGNAL" ? "critical" : "high"),
             lastLocation: formatLocationCoords(data.location),
           });
           refreshDashboard();
@@ -107,11 +114,22 @@ const AuthorityDashboard = () => {
 
   return (
     <div className={`${styles.dashboardContainer} container`}>
-      <h1 className={styles.title}>Authority Monitoring Dashboard</h1>
+      <div className={styles.headerRow}>
+        <div className={styles.titleGroup}>
+          <h1 className={styles.title}>Authority Monitoring Dashboard</h1>
+          <p className={styles.subtitle}>
+            Northeast India regional safety telemetry, geofence alerts, and rapid response
+          </p>
+        </div>
+        <span className={styles.livePill}>
+          <span className={styles.liveDot} aria-hidden="true" />
+          Live Telemetry
+        </span>
+      </div>
 
       <div className={styles.statsGrid}>
         <StatCard
-          title="Total Active Tourists"
+          title="Active Tourists"
           value={stats?.totalActiveTourists ?? "..."}
           icon={<FaUsers />}
           color="blue"
@@ -137,10 +155,39 @@ const AuthorityDashboard = () => {
             highRiskZones={zones}
           />
         </div>
-        <div className={styles.sidebarSection}>
-          <AlertList onAlertUpdated={refreshDashboard} />
-          <TouristSearch />
-        </div>
+        <aside className={styles.sidebarSection} aria-label="Incident queue and tourist directory">
+          <div className={styles.sidebarTabs} role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sidebarTab === "alerts"}
+              onClick={() => setSidebarTab("alerts")}
+              className={`${styles.sidebarTab} ${
+                sidebarTab === "alerts" ? styles.sidebarTabActive : ""
+              }`}
+            >
+              Incidents ({alerts.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sidebarTab === "search"}
+              onClick={() => setSidebarTab("search")}
+              className={`${styles.sidebarTab} ${
+                sidebarTab === "search" ? styles.sidebarTabActive : ""
+              }`}
+            >
+              Search Tourist
+            </button>
+          </div>
+          <div className={styles.sidebarBody}>
+            {sidebarTab === "alerts" ? (
+              <AlertList onAlertUpdated={refreshDashboard} />
+            ) : (
+              <TouristSearch />
+            )}
+          </div>
+        </aside>
       </div>
 
       <div className={styles.bottomSection}>

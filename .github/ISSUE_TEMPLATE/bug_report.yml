@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a defect in YatraRakshak backend or frontend
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start backend (`uvicorn app.main:app --port 8000`)
+        2. Open `/tourist-dashboard`
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment (OS, Python, Node)
+      placeholder: "Windows 11 / Python 3.13 / Node 22"

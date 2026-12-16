@@ -1,9 +1,9 @@
 .card {
-  background-color: var(--white);
+  background-color: var(--bg-surface);
   padding: 1.5rem;
-  border-radius: 0.75rem;
-  box-shadow: var(--shadow-md);
-  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--border-subtle);
 }
 
 .cardHeader {
@@ -11,16 +11,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.85rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
   margin: 0;
-  color: var(--text-primary);
+  color: var(--ink-primary);
 }
 
 .verifiedBadge {
@@ -31,25 +31,27 @@
   font-weight: 600;
   padding: 0.25rem 0.6rem;
   border-radius: 9999px;
-  background-color: #ecfdf5;
-  color: #047857;
+  background-color: var(--safe-bg);
+  color: var(--safe);
+  border: 1px solid var(--safe-border);
 }
 
 .infoSection {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .infoItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.8rem;
 }
 
 .icon {
-  color: var(--brand-blue);
-  margin-right: 0.85rem;
-  font-size: 1.25rem;
+  color: var(--accent);
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
 }
 
@@ -57,63 +59,65 @@
   font-size: 1.05rem;
   font-weight: 600;
   margin: 0;
-  color: var(--text-primary);
+  color: var(--ink-primary);
 }
 
 .infoSubText {
   font-size: 0.825rem;
   margin: 0.1rem 0 0 0;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .infoLabel {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--ink-primary);
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   margin: 0;
 }
 
 .infoValue {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin: 0.15rem 0 0 0;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
 }
 
 .contactsSection {
-  margin-top: 0.25rem;
+  padding-top: 0.25rem;
 }
 
 .contactList {
   list-style: none;
   padding-left: 0;
-  margin: 0.5rem 0 0 0;
+  margin: 0.55rem 0 0 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-size: 0.85rem;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .safetyScoreSection {
   padding-top: 1rem;
   margin-top: 0.25rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .scoreBarContainer {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-top: 0.6rem;
+  margin-top: 0.65rem;
 }
 
 .scoreBarBackground {
   flex: 1;
-  background-color: #e2e8f0;
+  background-color: var(--bg-subtle);
   border-radius: 9999px;
-  height: 0.75rem;
+  height: 0.6rem;
   overflow: hidden;
 }
 
@@ -124,31 +128,32 @@
 }
 
 .scoreFillGreen {
-  background-color: var(--brand-green);
+  background-color: var(--safe);
 }
 
 .scoreFillYellow {
-  background-color: #d97706;
+  background-color: var(--caution);
 }
 
 .scoreFillRed {
-  background-color: var(--brand-panic);
+  background-color: var(--panic);
 }
 
 .scoreText {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .scoreTextGreen {
-  color: #047857;
+  color: var(--safe);
 }
 
 .scoreTextYellow {
-  color: #b45309;
+  color: var(--caution);
 }
 
 .scoreTextRed {
-  color: #b91c1c;
+  color: var(--panic);
 }

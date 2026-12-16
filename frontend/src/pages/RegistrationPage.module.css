@@ -3,67 +3,67 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3rem 1rem;
+  padding: 2.5rem 1.25rem;
+  background-color: var(--bg-canvas);
 }
 
 .registrationCard {
   width: 100%;
-  max-width: 800px;
-  background-color: var(--white);
-  padding: 2.5rem;
-  border-radius: 8px;
-  box-shadow: var(--shadow-lg);
+  max-width: 720px;
+  background-color: var(--bg-surface);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
 }
 
 .header {
   text-align: center;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 1.5rem;
-}
-
-.emblem {
-  height: 50px;
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
   margin: 0;
 }
 
 .subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin: 0.35rem auto 0;
+  max-width: 48ch;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .fieldset {
-  border: 1px solid var(--border-color);
-  padding: 1.5rem;
-  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  margin: 0;
 }
 
 .legend {
-  font-size: 1.125rem;
+  font-size: 0.95rem;
   font-weight: 600;
   padding: 0 0.5rem;
-  color: var(--text-primary);
+  color: var(--ink-primary);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
 }
 
 @media (min-width: 768px) {
@@ -73,32 +73,33 @@
 }
 
 .contactGrid {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin-top: 0.65rem;
 }
 
 @media (min-width: 768px) {
-    .contactGrid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .contactGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .inputField {
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.925rem;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   width: 100%;
-  box-sizing: border-box; /* Ensures padding doesn't affect width */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .inputField:focus {
   outline: none;
-  border-color: var(--brand-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .fullWidth {
@@ -106,10 +107,11 @@
 }
 
 .addContactButton {
-  margin-top: 1rem;
-  font-size: 0.875rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--brand-blue);
+  color: var(--accent);
   background: none;
   border: none;
   cursor: pointer;
@@ -120,30 +122,35 @@
 }
 
 .submitButton {
-  padding: 0.875rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--white);
-  background-color: var(--brand-blue);
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.15s ease;
 }
 
-.submitButton:hover {
-  background-color: var(--brand-dark-blue);
+.submitButton:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .backLink {
   text-align: center;
-  margin: 0.5rem 0 0 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
 }
 
 .backLink a {
-  color: var(--brand-blue);
+  color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }

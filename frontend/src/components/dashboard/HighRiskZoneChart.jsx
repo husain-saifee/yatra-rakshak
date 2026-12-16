@@ -23,14 +23,21 @@ const HighRiskZoneChart = ({ zones = [] }) => {
       <h3 className={styles.title}>Monitored High-Risk Zone Activity</h3>
       <div className={styles.chartContainer}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
+          <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+            <XAxis dataKey="name" tick={{ fill: "var(--ink-secondary)", fontSize: 12 }} />
+            <YAxis allowDecimals={false} tick={{ fill: "var(--ink-secondary)", fontSize: 12 }} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
+                borderRadius: "8px",
+                color: "var(--ink-primary)",
+              }}
+            />
             <Legend />
-            <Bar dataKey="tourists" name="Tourists in Zone" fill="#3B82F6" />
-            <Bar dataKey="alerts" name="Active Alerts" fill="#F97316" />
+            <Bar dataKey="tourists" name="Tourists in Zone" fill="#0F5C6E" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="alerts" name="Active Alerts" fill="#D97706" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

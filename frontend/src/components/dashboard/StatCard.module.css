@@ -1,52 +1,56 @@
 .card {
-    display: flex;
-    align-items: center;
-    background-color: var(--white);
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    box-shadow: var(--shadow-md);
-    border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--border-subtle);
 }
 
 .iconWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    height: 4rem;
-    width: 4rem;
-    font-size: 2rem;
-    color: var(--white);
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  height: 2.85rem;
+  width: 2.85rem;
+  font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
 .textWrapper {
-    margin-left: 1rem;
+  min-width: 0;
 }
 
 .title {
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-weight: 500;
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
 }
 
 .value {
-    margin: 0;
-    font-size: 2.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
+  margin: 0.15rem 0 0 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
 }
 
-/* Color Variants */
 .blue {
-    background-color: var(--brand-blue);
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
 
 .orange {
-    background-color: var(--brand-saffron);
+  background-color: var(--caution-bg);
+  color: var(--caution);
 }
 
 .red {
-    background-color: var(--brand-panic);
+  background-color: var(--panic-bg);
+  color: var(--panic);
 }

@@ -9,9 +9,10 @@ import MapView from "../components/MapView";
 import A11yModal from "../components/A11yModal";
 import Spinner from "../components/common/Spinner";
 import { getTouristById, updateLocation, WS_BASE_URL } from "../services/api";
+import { formatLocationCoords } from "../utils/formatters";
 import styles from "./Dashboard.module.css";
 
-const DEFAULT_POSITION = [25.5788, 91.8933]; // Shillong fallback
+const DEFAULT_POSITION = [25.5788, 91.8933];
 
 const AlertModal = ({ message, onClose }) => (
   <div className={styles.alertOverlay} role="alertdialog" aria-modal="true">
@@ -122,24 +123,19 @@ const Dashboard = () => {
       }
     };
 
+    const fallback = currentCoords || {
+      latitude: DEFAULT_POSITION[0],
+      longitude: DEFAULT_POSITION[1],
+    };
+
     if (!navigator.geolocation) {
-      const coords = currentCoords || {
-        latitude: DEFAULT_POSITION[0],
-        longitude: DEFAULT_POSITION[1],
-      };
-      submitCoords(coords.latitude, coords.longitude);
+      submitCoords(fallback.latitude, fallback.longitude);
       return;
     }
 
     navigator.geolocation.getCurrentPosition(
       (pos) => submitCoords(pos.coords.latitude, pos.coords.longitude),
-      () => {
-        const coords = currentCoords || {
-          latitude: DEFAULT_POSITION[0],
-          longitude: DEFAULT_POSITION[1],
-        };
-        submitCoords(coords.latitude, coords.longitude);
-      },
+      () => submitCoords(fallback.latitude, fallback.longitude),
       { enableHighAccuracy: true, timeout: 5000 }
     );
   };
@@ -181,7 +177,12 @@ const Dashboard = () => {
       )}
       <div className={`${styles.dashboardContainer} container`}>
         <div className={styles.headerRow}>
-          <h1 className={styles.title}>{t("dashboard_title")}</h1>
+          <div className={styles.titleGroup}>
+            <h1 className={styles.title}>{t("dashboard_title")}</h1>
+            <p className={styles.subtitle}>
+              {touristData.itinerary?.plan || "Active verified travel itinerary"}
+            </p>
+          </div>
           <button
             type="button"
             onClick={handleManualCheckIn}
@@ -194,10 +195,8 @@ const Dashboard = () => {
         </div>
 
         <div className={styles.grid}>
-          <section className={styles.leftColumn} aria-label="Digital Tourist ID">
+          <section className={styles.leftColumn} aria-label="Digital Tourist ID and emergency actions">
             <DigitalIdCard touristData={touristData} />
-          </section>
-          <section className={styles.rightColumn} aria-label="Emergency and location services">
             <div className={styles.emergencySection}>
               <PanicButton
                 touristId={touristId}
@@ -212,12 +211,27 @@ const Dashboard = () => {
                 {t("a11y_access_link")}
               </button>
             </div>
-            <div className={styles.mapContainer}>
-              <MapView position={mapPosition} />
+          </section>
+
+          <section className={styles.rightColumn} aria-label="Live location map">
+            <div className={styles.mapCard}>
+              <div className={styles.mapMeta}>
+                <strong>Live Position</strong>
+                <span className="mono tabular">
+                  {formatLocationCoords(currentCoords || {
+                    latitude: DEFAULT_POSITION[0],
+                    longitude: DEFAULT_POSITION[1],
+                  })}
+                </span>
+              </div>
+              <div className={styles.mapContainer}>
+                <MapView position={mapPosition} />
+              </div>
             </div>
           </section>
         </div>
       </div>
+
       <A11yModal
         isOpen={isA11yModalOpen}
         onClose={() => setIsA11yModalOpen(false)}

@@ -1,86 +1,82 @@
 .header {
-    background-color: var(--white);
-    box-shadow: var(--shadow-md);
-    border-bottom: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 900;
 }
 
 .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .logoContainer {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .logoIcon {
-    height: 2rem;
-    width: 2rem;
-    color: var(--brand-blue);
+  height: 1.35rem;
+  width: 1.35rem;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .logoText {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-left: 0.75rem;
-    text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  text-decoration: none;
 }
 
 .navLinks {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
 }
 
-.navLinks a {
-    color: var(--text-secondary);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.navLinks a:hover {
-    color: var(--brand-blue);
-}
-
-.navLink {
-    color: var(--text-secondary);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.navLink:hover {
-    color: var(--brand-blue);
-}
-
+.navLink,
 .navButton {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.2s;
-    font-size: inherit;
-    padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  transition: color 0.15s ease;
 }
 
+.navLink:hover,
 .navButton:hover {
-    color: var(--brand-blue);
+  color: var(--accent);
 }
 
 .userInfo {
-    color: var(--text-primary);
-    font-weight: 500;
-    font-size: 0.875rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
 }
 
 .languageSelector select {
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
-    border: 1px solid #e5e7eb;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.825rem;
+  cursor: pointer;
 }

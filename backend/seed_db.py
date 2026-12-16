@@ -1,4 +1,5 @@
 """Deterministic database initialization and demo data seeding for YatraRakshak."""
+import argparse
 import datetime
 import hashlib
 import os
@@ -261,5 +262,9 @@ def seed_database() -> None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Deterministically seed the YatraRakshak SQLite database with demo personas, GPS trails, and alerts."
+    )
+    parser.parse_args()
     seed_database()
     print("Database seeded deterministically for YatraRakshak.")
