@@ -8,6 +8,7 @@
   <h3>Smart Tourist Safety Monitoring, Verified Digital IDs &amp; Real-Time Incident Response</h3>
 
   <p>
+    <a href="https://github.com/husain-saifee/yatra-rakshak/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/husain-saifee/yatra-rakshak/ci.yml?branch=main&style=flat-square&color=0F5C6E" alt="CI Status" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/husain-saifee/yatra-rakshak?style=flat-square&color=0F5C6E" alt="MIT License" /></a>
     <a href="https://github.com/husain-saifee/yatra-rakshak/commits/main"><img src="https://img.shields.io/github/last-commit/husain-saifee/yatra-rakshak?style=flat-square&color=0F5C6E" alt="Last Commit" /></a>
     <a href="https://github.com/husain-saifee/yatra-rakshak"><img src="https://img.shields.io/github/repo-size/husain-saifee/yatra-rakshak?style=flat-square&color=0F5C6E" alt="Repo Size" /></a>
